@@ -3,7 +3,7 @@ import logging
 
 import config
 
-from modules import lote, desktop, catalogo, portal
+from modules import lote, desktop, catalogo, portal, faturas
 from modules.utils import configurar_logs
 
 
@@ -13,6 +13,7 @@ def executar_tudo():
 
     lote.executar()
     catalogo.executar()
+    faturas.executar()
     portal.executar()
 
     logging.info("Automacao completa finalizada")
@@ -24,6 +25,7 @@ COMANDOS = {
     "desktop": desktop.executar,
     "catalogo": catalogo.executar,
     "portal": portal.executar,
+    "faturas": faturas.executar,
     "tudo": executar_tudo
 }
 
@@ -54,6 +56,16 @@ def executar_comando(comando):
 
 def menu():
 
+    opcoes = {
+        "1": "config",
+        "2": "lote",
+        "3": "desktop",
+        "4": "catalogo",
+        "5": "portal",
+        "6": "faturas",
+        "7": "tudo"
+    }
+
     while True:
 
         print("\n===== RPA CONTAFACIL =====")
@@ -63,40 +75,21 @@ def menu():
         print("3 - ERP Desktop")
         print("4 - Catalogo")
         print("5 - Portal de fornecedores")
-        print("6 - Executar tudo")
+        print("6 - Processar faturas PDF")
+        print("7 - Executar tudo")
         print("0 - Sair")
 
         opcao = input("Escolha uma opcao: ").strip()
 
-        if opcao == "1":
-
-            executar_comando("config")
-
-        elif opcao == "2":
-
-            executar_comando("lote")
-
-        elif opcao == "3":
-
-            executar_comando("desktop")
-
-        elif opcao == "4":
-
-            executar_comando("catalogo")
-
-        elif opcao == "5":
-
-            executar_comando("portal")
-
-        elif opcao == "6":
-
-            executar_comando("tudo")
-
-        elif opcao == "0":
+        if opcao == "0":
 
             print("Encerrando robo...")
 
             return 0
+
+        elif opcao in opcoes:
+
+            executar_comando(opcoes[opcao])
 
         else:
 
