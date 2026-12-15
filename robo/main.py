@@ -3,13 +3,15 @@ import logging
 
 import config
 
-from modules import lote
+from modules import lote, desktop, catalogo
 from modules.utils import configurar_logs
 
 
 COMANDOS = {
     "config": config.executar,
-    "lote": lote.executar
+    "lote": lote.executar,
+    "desktop": desktop.executar,
+    "catalogo": catalogo.executar
 }
 
 
@@ -42,6 +44,8 @@ def menu() -> None:
 
         print("1 - Configuracao")
         print("2 - Processar lotes")
+        print("3 - ERP Desktop")
+        print("4 - Catalogo de precos")
         print("0 - Sair")
 
         opcao = input("Escolha uma opcao: ")
@@ -53,6 +57,14 @@ def menu() -> None:
         elif opcao == "2":
 
             executar_comando("lote")
+
+        elif opcao == "3":
+
+            executar_comando("desktop")
+
+        elif opcao == "4":
+
+            executar_comando("catalogo")
 
         elif opcao == "0":
 
