@@ -1,0 +1,8 @@
+.venv/
+.env
+estado/
+__pycache__/
+.pytest_cache/
+*.pyc
+*.log
+saida/logs/
