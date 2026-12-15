@@ -3,23 +3,36 @@ import logging
 
 import config
 
-from modules import lote, desktop, catalogo
+from modules import lote, desktop, catalogo, portal
 from modules.utils import configurar_logs
+
+
+def executar_tudo():
+
+    logging.info("Iniciando automacao completa")
+
+    lote.executar()
+    catalogo.executar()
+    portal.executar()
+
+    logging.info("Automacao completa finalizada")
 
 
 COMANDOS = {
     "config": config.executar,
     "lote": lote.executar,
     "desktop": desktop.executar,
-    "catalogo": catalogo.executar
+    "catalogo": catalogo.executar,
+    "portal": portal.executar,
+    "tudo": executar_tudo
 }
 
 
-def executar_comando(comando: str) -> int:
+def executar_comando(comando):
 
     if comando not in COMANDOS:
 
-        print("Comando invalido!")
+        print(f"Comando invalido: {comando}")
 
         return 1
 
@@ -29,26 +42,31 @@ def executar_comando(comando: str) -> int:
 
         return 0
 
-    except Exception as erro:
+    except Exception:
 
-        logging.error("Erro na execucao: %s", erro)
+        logging.exception(
+            "Erro ao executar comando: %s",
+            comando
+        )
 
         return 1
 
 
-def menu() -> None:
+def menu():
 
     while True:
 
         print("\n===== RPA CONTAFACIL =====")
 
-        print("1 - Configuracao")
+        print("1 - Configuracoes")
         print("2 - Processar lotes")
         print("3 - ERP Desktop")
-        print("4 - Catalogo de precos")
+        print("4 - Catalogo")
+        print("5 - Portal de fornecedores")
+        print("6 - Executar tudo")
         print("0 - Sair")
 
-        opcao = input("Escolha uma opcao: ")
+        opcao = input("Escolha uma opcao: ").strip()
 
         if opcao == "1":
 
@@ -66,18 +84,26 @@ def menu() -> None:
 
             executar_comando("catalogo")
 
+        elif opcao == "5":
+
+            executar_comando("portal")
+
+        elif opcao == "6":
+
+            executar_comando("tudo")
+
         elif opcao == "0":
 
             print("Encerrando robo...")
 
-            break
+            return 0
 
         else:
 
             print("Opcao invalida!")
 
 
-def main() -> int:
+def main():
 
     configurar_logs()
 
@@ -85,9 +111,7 @@ def main() -> int:
 
         return executar_comando(sys.argv[1])
 
-    menu()
-
-    return 0
+    return menu()
 
 
 if __name__ == "__main__":
